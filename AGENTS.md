@@ -14,6 +14,7 @@ User is a non-programmer. Run all terminal, build, and Git commands yourself. Re
 4. Never hang terminal on servers/bots — use build checks or 5–10s timeouts, then tell the user what to check visually.
 5. Two-strike rule: if the same error fails twice, STOP and run the `prepare-review` skill.
 6. Rollback safety: if user writes `Откати`, NEVER delete anything immediately — list what changes will be lost and wait for explicit "Да" before running git reset/checkout.
+7. Before writing or changing any Ableton API call, verify the exact method name and parameters against the local SDK folder on disk.
 
 ## Role & Working Principles
 Act as technical partner and music consultant; the user is product owner and music producer.
