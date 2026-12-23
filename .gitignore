@@ -3,6 +3,7 @@ dist/
 *.ablx
 
 REVIEW.md
+.agents/*.tmp
 BRIEF.md
 .env
 .env.*

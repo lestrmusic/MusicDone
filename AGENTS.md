@@ -10,9 +10,9 @@ User is a non-programmer. Run all terminal, build, and Git commands yourself. Re
 3. Never read full log files — tail/grep recent errors only.
 4. Never hang terminal on servers/bots — use build checks or 5–10s timeouts, then tell the user what to check visually.
 5. Two-strike rule: if the same error fails twice, STOP and run the `prepare-review` skill.
-6. Rollback safety: if user writes `Откати назад`, list what will be lost and wait for explicit confirmation before running git reset/checkout.
+6. Rollback safety: if user writes `Откати`, NEVER delete anything immediately — list what changes will be lost and wait for explicit "Да" before running git reset/checkout.
 
-## End of Task Reminder (always append after finishing a task)
+## End of Task Reminder (append after finishing a task)
 > Этап завершён. Проверим у Неона?
-> - На проверку → напиши: `Собери отчёт`
-> - Всё ок → напиши: `Сохрани на GitHub`
+> - На проверку → напиши: `Отчёт`
+> - Всё ок → напиши: `Сохрани`

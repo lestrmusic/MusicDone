@@ -3,7 +3,7 @@
 ## Пути на Windows
 - Папка проекта: `C:\Development\Extensions Project\MusicDone`
 - Репозиторий GitHub: `https://github.com/lestrmusic/MusicDone` (ветка `main`)
-- Файлы конфигурации ИИ: `AGENTS.md`, `.agents/skills/`
+- Файлы конфигурации ИИ: `AGENTS.md`, `.agents/skills/` (включая `prepare-review/scripts/make_review.ps1`)
 - Рабочие отчёты (не в Git): `BRIEF.md`, `REVIEW.md`
 - Файлы логов: не заданы
 

@@ -1,47 +1,18 @@
 ---
 name: prepare-review
-description: Готовит отчёт REVIEW.md для проверки внешним архитектором (Неоном) через перенаправление вывода терминала. Вызывается фразой «Собери отчёт».
+description: Готовит отчёт REVIEW.md для проверки внешним архитектором (Неоном) через PowerShell-скрипт make_review.ps1. Вызывается, когда пользователь пишет «Отчёт» или «Собери отчёт», либо после двух подряд одинаковых ошибок.
 ---
 
-# Скилл: Собери отчёт (`prepare-review`)
+# Скилл: Отчёт (`prepare-review`)
 
-Выполняется, когда пользователь пишет `Собери отчёт` или после двух подряд неудачных попыток исправить одну и ту же ошибку.
-
-## Правила
-- **НЕ печатай код и diff своими токенами!** Весь код, статус Git, diff, логи и новые файлы дописываются в `REVIEW.md` **строго через перенаправление вывода команд терминала**.
-- Используй команды Windows PowerShell 5.1 (без `&&`, через `;`).
-- Работа строго внутри папки проекта.
+Триггер: пользователь пишет `Отчёт` или `Собери отчёт` (а также правило двух попыток при одной и той же ошибке).
 
 ## Действия
-1. Сначала запиши в `REVIEW.md` короткий отчёт (3–5 пунктов на русском):
-   - Что сделано.
-   - Итог проверок (typecheck / test / build или почему не запускались).
-   - Сомнения / открытые вопросы / на что обратить внимание Неону.
-2. Затем через терминал допиши в `REVIEW.md`:
+1. Запиши краткую сводку (3–5 пунктов: что изменено, статус проверок/сборки, сомнения или текст ошибки) в файл `.agents/review_notes.tmp` в кодировке UTF-8.
+2. НИКОГДА не печатай `git diff` вручную! Запусти скрипт командой:
    ```powershell
-   [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
-   "`n## git status --short" | Add-Content REVIEW.md -Encoding UTF8
-   git status --short | Add-Content REVIEW.md -Encoding UTF8
-
-   "`n## git diff" | Add-Content REVIEW.md -Encoding UTF8
-   git diff -- . ':(exclude)*lock*' ':(exclude)*.min.*' | Add-Content REVIEW.md -Encoding UTF8
+   powershell -NoProfile -ExecutionPolicy Bypass -File .agents/skills/prepare-review/scripts/make_review.ps1
    ```
-3. Если в `project_context.md` указан лог ошибок (или найден `*.log` в проекте), допиши последние 40 строк:
-   ```powershell
-   "`n## Лог ошибок (последние 40 строк)" | Add-Content REVIEW.md -Encoding UTF8
-   Get-Content "<ПУТЬ_К_ЛОГУ>" -Tail 40 | Add-Content REVIEW.md -Encoding UTF8
-   ```
-4. Новые (untracked) файлы допиши через терминал (не более 200 строк на файл, пропуская бинарные файлы, `*lock*`, `*.min.*`, `node_modules`, `dist`, `BRIEF.md`, `REVIEW.md`):
-   ```powershell
-   $newFiles = git ls-files --others --exclude-standard | Where-Object { $_ -notmatch '(lock|\.min\.|\.(png|jpg|jpeg|gif|webp|zip|tgz|ablx|db|sqlite)$)' }
-   foreach ($f in $newFiles) {
-     "`n## Новый файл: $f (до 200 строк)" | Add-Content REVIEW.md -Encoding UTF8
-     Get-Content $f -TotalCount 200 | Add-Content REVIEW.md -Encoding UTF8
-   }
-   ```
-5. Посчитай число строк в `REVIEW.md`:
-   ```powershell
-   (Get-Content REVIEW.md).Count
-   ```
-6. Сообщи пользователю простыми словами, что `REVIEW.md` готов и сколько в нём получилось строк.
-   - **Если больше 1500 строк — обязательно предупреди пользователя**, что файл слишком большой для экономичной проверки и его стоит сократить.
+   *(Если в `project_context.md` указан файл лога, добавь `-LogFile "путь_к_логу"`.)*
+3. Сообщи пользователю простыми словами, что `REVIEW.md` готов и сколько в нём строк.
+   - Если строк больше 1500 — обязательно предупреди пользователя, что отчёт слишком большой и в следующий раз задачу лучше разбить.
