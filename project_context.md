@@ -5,7 +5,8 @@
 - Репозиторий GitHub: `https://github.com/lestrmusic/MusicDone` (ветка `main`)
 - Файлы конфигурации ИИ: `AGENTS.md`, `.agents/skills/` (включая `prepare-review/scripts/make_review.ps1`)
 - Рабочие отчёты (не в Git): `BRIEF.md`, `REVIEW.md`
-- Файлы логов: не заданы
+- Лог Ableton Live: `C:\Development\Extensions Project\ableton_live.log` (читать только хвост/свежие ошибки)
+- Справочник SDK расширений (только чтение): `C:\Development\Extensions Project\extensions-sdk-1.0.0-beta.1`
 
 ## Цель проекта
 MusicDone — это расширение для Ableton Live (на базе `@ableton-extensions/sdk`, автор `LESTR`, версия `1.0.0`), которое генерирует и записывает MIDI-партии ударных в Live.
@@ -25,5 +26,5 @@ MusicDone — это расширение для Ableton Live (на базе `@a
 - Папка не пустая: содержит рабочую кодовую базу MusicDone v1.0.0 (`package.json`, `manifest.json`, `tsconfig.json`).
 - Команды проверки из `package.json`: `npm run typecheck`, `npm test`, `npm run build`, `npm run package`.
 - `MusicDone.ablx` и локальные артефакты сборки (`dist/`, `node_modules/`) исключены из Git через `.gitignore`.
-- Постоянный лог-файл не используется; при проблемах проверяем вывод команд сборки/тестов и хвост ошибок.
-- Работа ведётся строго внутри `C:\Development\Extensions Project\MusicDone` на Windows PowerShell 5.1.
+- Лог Ableton Live хранится по пути `C:\Development\Extensions Project\ableton_live.log` (читать только хвост и свежие ошибки); при проблемах сборки/тестов также проверяем вывод команд.
+- Правки вносятся строго внутри `C:\Development\Extensions Project\MusicDone` на Windows PowerShell 5.1; SDK (`extensions-sdk-1.0.0-beta.1`) и лог выше доступны только для чтения.
